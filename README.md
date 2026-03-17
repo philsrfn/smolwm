@@ -5,11 +5,15 @@ c99, socket-driven, nothing else.
 
 ## why
 
-- binary is light. 
+- binary is light.
 - ipc-first. zero hardcoded keybinds. bring your own `sxhkd`.
 - dynamic reload for colors/gaps/borders. no recompiling just to change a hex code.
 - smart gaps
 - focus follows mouse.
+- 9 virtual workspaces, move windows between them with `moveto N`.
+- tile + monocle layouts, per workspace, toggle on the fly.
+- ewmh / icccm compliant. fullscreen, `WM_DELETE_WINDOW`, window type hints.
+- `smolwm-msg status` for bar integration.
 
 ## layout
 
@@ -47,19 +51,19 @@ no keys inside. use `sxhkd`.
 
 ```ini
 # example sxhkdrc
-alt + Return
+super + Return
     xterm
 
-alt + shift + c
+super + shift + c
     ~/dev/smolwm/build/smolwm-msg close
 
-alt + space
+super + space
     ~/dev/smolwm/build/smolwm-msg togglefloating
 
-alt + shift + r
+super + shift + r
     ~/dev/smolwm/build/smolwm-msg reload
 
-alt + shift + q
+super + shift + q
     ~/dev/smolwm/build/smolwm-msg quit
 ```
 

@@ -31,17 +31,27 @@ int main(int argc, char *argv[]) {
     }
 
     // Build the command string
-    char buf[1024] = {0};
+    char buf[1024];
+    int pos = 0;
     for (int i = 1; i < argc; i++) {
-        strncat(buf, argv[i], sizeof(buf) - strlen(buf) - 2);
-        if (i < argc - 1) strncat(buf, " ", 1);
+        pos += snprintf(buf + pos, sizeof(buf) - pos, "%s%s", argv[i], (i < argc - 1) ? " " : "");
+        if (pos >= (int)sizeof(buf) - 2) break;
     }
-    strncat(buf, "\n", 1);
+    buf[pos++] = '\n';
+    buf[pos] = '\0';
 
-    if (write(sock, buf, strlen(buf)) < 0) {
+    if (write(sock, buf, pos) < 0) {
         perror("write");
         close(sock);
         return 1;
+    }
+
+    // Read and print response
+    char resp[1024];
+    ssize_t n;
+    while ((n = read(sock, resp, sizeof(resp) - 1)) > 0) {
+        resp[n] = '\0';
+        printf("%s", resp);
     }
 
     close(sock);

@@ -2,7 +2,7 @@
 
 CC      = gcc
 CFLAGS  = -std=c99 -Wall -Wextra -Os -pedantic -D_POSIX_C_SOURCE=200112L
-LDFLAGS = -lX11
+LDFLAGS = -lX11 -lXinerama
 
 WM_OBJ  = build/smolwm.o
 MSG_OBJ = build/smolwm-msg.o

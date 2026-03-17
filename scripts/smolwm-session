@@ -1,0 +1,12 @@
+#!/bin/sh
+# smolwm session startup script
+
+# set a solid background (optional, remove if you use another tool)
+xsetroot -solid "#2e3440"
+xsetroot -cursor_name left_ptr &
+
+# start sxhkd with smolwm's config
+sxhkd -c ~/.config/smolwm/sxhkdrc &
+
+# start the window manager (exec replaces this process)
+exec ~/dev/smolwm/build/smolwm
